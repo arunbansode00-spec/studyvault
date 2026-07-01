@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-surface-50 text-slate-800 font-sans antialiased; }
+  ::-webkit-scrollbar { width:5px; height:5px; }
+  ::-webkit-scrollbar-track { @apply bg-surface-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
+  ::selection { @apply bg-brand-100 text-brand-800; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center gap-1.5 font-medium rounded-lg transition-all duration-150 active:scale-[0.98] select-none; }
+  .btn-primary { @apply btn px-3.5 py-2 text-sm bg-brand-600 hover:bg-brand-700 text-white shadow-sm; }
+  .btn-secondary { @apply btn px-3.5 py-2 text-sm bg-white hover:bg-surface-50 text-slate-700 border border-slate-200 shadow-panel; }
+  .btn-ghost { @apply btn px-2.5 py-1.5 text-sm text-slate-600 hover:bg-surface-100 hover:text-slate-800 rounded-md; }
+  .btn-danger { @apply btn px-3.5 py-2 text-sm bg-red-50 hover:bg-red-100 text-red-600 border border-red-200; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+  .btn-icon { @apply btn p-2 text-slate-500 hover:text-slate-700 hover:bg-surface-100 rounded-md; }
+
+  .input { @apply w-full px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-transparent transition-all duration-150; }
+  .label { @apply block text-xs font-semibold text-slate-600 mb-1 uppercase tracking-wide; }
+
+  .card { @apply bg-white rounded-xl border border-slate-100 shadow-card overflow-hidden; }
+  .card-hover { @apply card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 cursor-pointer; }
+
+  .badge { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium; }
+
+  .skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 400px 100%;
+    animation: shimmer 1.6s infinite;
+    border-radius: 6px;
+  }
+
+  /* Folder tree */
+  .tree-item { @apply flex items-center gap-2 px-2 py-1.5 rounded-lg cursor-pointer select-none transition-all duration-100 text-sm; }
+  .tree-item:hover { @apply bg-surface-100; }
+  .tree-item.active { @apply bg-brand-50 text-brand-700 font-medium; }
+  .tree-item.active svg { @apply text-brand-500; }
+
+  /* Sidebar */
+  .sidebar { @apply bg-white border-r border-slate-100 h-full flex flex-col; }
+
+  /* Divider */
+  .divider { @apply border-t border-slate-100 my-2; }
+}
